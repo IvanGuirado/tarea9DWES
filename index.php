@@ -1,15 +1,13 @@
 <?php
 // URL de la API
-$url = "https://api.openweathermap.org/data/3.0/onecall?lat={lat}&lon={lon}&exclude={part}&appid={API key}"; 
+$url = "https://jsonplaceholder.typicode.com/todos";
 
 // Obtener los datos desde la API
 $response = file_get_contents($url);
 
 // Convertir JSON a array asociativo
-$data = json_decode($response, true);
+$todos = json_decode($response, true);
 
-// Extraer la lista de usuarios
-$users = $data['results'];
 ?>
 
 <!DOCTYPE html>
@@ -19,12 +17,23 @@ $users = $data['results'];
     <meta charset="UTF-8">
     <title>Weather API</title>
     <link rel="stylesheet" href="style.css">
-    
+
 </head>
 
 <body>
-    <h1>El tiempo</h1>
+<div>
+    <a href="users.php">Users</a>
+</div>
+    <h1>Todos</h1>
+    <div id="todo">
+        <?php foreach ($todos as $todo): ?>
 
+            <div><?php echo $todo['id']; ?></div>
+            <div><?php echo $todo['title']; ?></div>
+            <div><?php echo $todo['userId']; ?></div>
+            <div><?php echo $todo['completed'] ? " ✅" : ""; ?></div>
+        <?php endforeach; ?>
+    </div>
 </body>
 
 </html>
