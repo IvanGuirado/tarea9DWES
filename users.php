@@ -1,11 +1,23 @@
 <?php
-// URL de la API
+
+/**
+ * URL de la API de users
+ *
+ * @var string
+ */
 $url = "https://jsonplaceholder.typicode.com/users";
 
-// Obtener los datos desde la API
+/**
+ * Obtener los datos desde la API
+ *
+ * @var string $response Contenido JSON obtenido desde la API
+ */
 $response = file_get_contents($url);
-
-// Convertir JSON a array asociativo
+/**
+ * Convertir JSON a un array asociativo
+ *
+ * @var array $users Array de todos decodificado desde JSON
+ */
 $users = json_decode($response, true);
 
 ?>
@@ -21,17 +33,42 @@ $users = json_decode($response, true);
 </head>
 
 <body>
-<div>
-    <a href="index.php">Todos</a>
-</div>
+    <div>
+        <a href="index.php">Todos</a>
+    </div>
     <h1>Users</h1>
     <div id="users">
-        <?php foreach ($users as $user): ?>
-
-            <div><?php echo $user['id']; ?></div>
-            <div><?php echo $user['name']; ?></div>
-            <div><?php echo $user['username']; ?></div>
-            <div><?php echo $user['email'];?></div>
+        <?php
+        /**
+         * Recorrer cada todo en el array $users
+         *
+         * @param array $user Cada elemento del array con la información del user
+         */
+        foreach ($users as $user): ?>
+            <div><?php
+                    /**
+                     * ID del usuario
+                     * @var int
+                     */
+                    echo $user['id']; ?></div>
+            <div><?php
+                    /**
+                     * Nombre completo del usuario
+                     * @var string
+                     */
+                    echo $user['name']; ?></div>
+            <div><?php
+                    /**
+                     * Nombre de usuario
+                     * @var string
+                     */
+                    echo $user['username']; ?></div>
+            <div><?php
+                    /**
+                     * Email del usuario
+                     * @var string
+                     */
+                    echo $user['email']; ?></div>
         <?php endforeach; ?>
     </div>
 </body>

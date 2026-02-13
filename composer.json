@@ -1,0 +1,17 @@
+{
+    "name": "dwes/tarea9dwes",
+    "description": "Proyecto de la Tarea 9 de DWES usando MongoDB y phpDocumentor",
+    "license": "proprietary",
+    "require": {
+        "mongodb/mongodb": "^2.2"
+    },
+    "require-dev": {
+        "phpdocumentor/shim": "^3.9",
+        "phpdocumentor/phpdocumentor": "^3.9"
+    },
+    "config": {
+        "allow-plugins": {
+            "phpdocumentor/shim": true
+        }
+    }
+}
